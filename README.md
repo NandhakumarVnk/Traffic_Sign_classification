@@ -1,4 +1,4 @@
-# 🚦 Traffic Sign Classification & Real-Time Recognition (TensorFlow)
+# Traffic Sign Classification & Real-Time Recognition (TensorFlow)
 
 An end-to-end **automated road-sign classification and real-time detection system** built with **Python, TensorFlow/Keras, OpenCV, NumPy, Pandas, and scikit-learn**. Designed for intelligent transportation and autonomous driving applications, the pipeline converts YOLOv11 bounding-box annotations into standardized sign crops, trains a regularized multi-block Convolutional Neural Network (CNN), evaluates generalization on an unseen test set, and runs **full-screen real-time webcam/video inference with dynamic bounding boxes**.
 
