@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 13
+names: ['Ahead Only', 'Animal Crossing', 'Dead End', 'Give Way', 'No Entry', 'No Horn', 'Parking', 'RoadWork', 'Roundabout', 'SpeedBreaker', 'SpeedLimit 50', 'StopSign', 'TrafficLight']
+
+roboflow:
+  workspace: indiantrafficsignsclassification
+  project: traffic-road-signs
+  version: 4
+  license: Public Domain
+  url: https://universe.roboflow.com/indiantrafficsignsclassification/traffic-road-signs/dataset/4

@@ -1,0 +1,15 @@
+{
+  "split": "test",
+  "num_samples": 62,
+  "num_classes": 13,
+  "test_loss": 0.3372,
+  "test_accuracy": 0.9677,
+  "keras_accuracy": 0.9677,
+  "macro_precision": 0.9718,
+  "macro_recall": 0.9762,
+  "macro_f1": 0.9715,
+  "weighted_precision": 0.9737,
+  "weighted_recall": 0.9677,
+  "weighted_f1": 0.968,
+  "avg_inference_ms_per_image": 4.26
+}

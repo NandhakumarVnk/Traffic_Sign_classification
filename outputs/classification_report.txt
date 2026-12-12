@@ -1,0 +1,19 @@
+                 precision    recall  f1-score   support
+
+     Ahead Only     1.0000    0.8571    0.9231         7
+Animal Crossing     1.0000    1.0000    1.0000         5
+       Dead End     1.0000    1.0000    1.0000         4
+       Give Way     1.0000    1.0000    1.0000         3
+       No Entry     0.8000    1.0000    0.8889         4
+        No Horn     1.0000    1.0000    1.0000         4
+        Parking     1.0000    1.0000    1.0000         7
+       RoadWork     1.0000    1.0000    1.0000         5
+     Roundabout     1.0000    1.0000    1.0000         3
+   SpeedBreaker     1.0000    0.8333    0.9091         6
+  SpeedLimit 50     1.0000    1.0000    1.0000         5
+       StopSign     0.8333    1.0000    0.9091         5
+   TrafficLight     1.0000    1.0000    1.0000         4
+
+       accuracy                         0.9677        62
+      macro avg     0.9718    0.9762    0.9715        62
+   weighted avg     0.9737    0.9677    0.9680        62
