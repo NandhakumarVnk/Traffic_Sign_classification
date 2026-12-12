@@ -24,10 +24,10 @@ An end-to-end **automated road-sign classification and real-time detection syste
 </p>
 
 ### How the System Works (In Simple Terms)
-1. **Road Sign Input:** Collects labeled street photos containing 13 everyday traffic sign categories, separated into training, validation, and unseen test sets.
-2. **Image Preparation:** Automatically locates and crops each traffic sign from the road scene, standardizes its size and color format, and ensures every sign category is fairly represented.
-3. **AI Model Training:** Trains a Convolutional Neural Network (CNN) to recognize visual patterns—such as sign shapes (octagons, triangles, circles), borders, symbols, and colors—while practicing on realistic variations like slight tilts and lighting changes.
-4. **Trained Brain:** Saves the best-performing classifier so it can make fast, accurate predictions on standard hardware.
+1. **Data Acquistion:** Collects labeled street photos containing 13 everyday traffic sign categories, separated into training, validation, and unseen test sets.
+2. **Image Preprocessing:** Automatically locates and crops each traffic sign from the road scene, standardizes its size and color format, and ensures every sign category is fairly represented.
+3. **CNN Model Training:** Trains a Convolutional Neural Network (CNN) to recognize visual patterns—such as sign shapes (octagons, triangles, circles), borders, symbols, and colors—while practicing on realistic variations like slight tilts and lighting changes.
+4. **Trained Classifier:** Saves the best-performing classifier so it can make fast, accurate predictions on standard hardware.
 5. **Evaluation & Live Detection:**
    - **Quality Report:** Measures reliability on completely unseen road signs using accuracy scores, a confusion matrix, and sample prediction previews.
    - **Live Camera Recognition:** Scans live webcam or video feeds in **full-screen mode**, finds traffic signs dynamically anywhere in the frame, and draws a live bounding box with the sign name and confidence score.
