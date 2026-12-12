@@ -17,24 +17,20 @@ An end-to-end **automated road-sign classification and real-time detection syste
 
 ---
 
-## 🧠 System Architecture & Workflow
+## 🧠 System Architecture
 
-```mermaid
-flowchart LR
-    A["Raw YOLOv11 Dataset<br/>(652 scene images, 13 classes)"] --> B["src/preprocess.py<br/>Crop + 8% margin, RGB 64x64, [0,1] norm<br/>Scene-level stratified 80/20 train/val + isolated test"]
-    B --> C["src/train.py<br/>ImageDataGenerator + Balanced Class Weights<br/>3-Block TrafficSignCNN (BN momentum=0.80, GAP)"]
-    C --> D["models/traffic_sign_cnn.keras<br/>Best Val Accuracy: 99.16%"]
-    D --> E["src/evaluate.py<br/>Test Accuracy: 96.77% | Macro F1: 97.15%"]
-    D --> F["src/predict_realtime.py<br/>HSV Sign Proposals + Batched CNN + NMS<br/>Dynamic Boxes & Full-Screen Camera HUD"]
-```
+<p align="center">
+  <img src="outputs/system_architecture.png" alt="Traffic Sign Classification System Architecture" width="100%"/>
+</p>
 
-### CNN Architecture (`TrafficSignCNN`)
-- **Input:** `64 × 64 × 3` normalized RGB traffic sign image (`[0.0, 1.0]`)
-- **Feature Extractor (3 Convolutional Stages):**
-  - Block 1: `2 × Conv2D(32, 3×3) + BatchNorm(momentum=0.80) + ReLU` → `MaxPool(2×2)` → `Dropout(0.20)`
-  - Block 2: `2 × Conv2D(64, 3×3) + BatchNorm(momentum=0.80) + ReLU` → `MaxPool(2×2)` → `Dropout(0.25)`
-  - Block 3: `2 × Conv2D(128, 3×3) + BatchNorm(momentum=0.80) + ReLU` → `MaxPool(2×2)` → `Dropout(0.30)`
-- **Classification Head:** `GlobalAveragePooling2D` → `Dense(128, L2=1e-4) + BatchNorm + ReLU + Dropout(0.45)` → `Dense(13, softmax)`
+### How the System Works (In Simple Terms)
+1. **Road Sign Input:** Collects labeled street photos containing 13 everyday traffic sign categories, separated into training, validation, and unseen test sets.
+2. **Image Preparation:** Automatically locates and crops each traffic sign from the road scene, standardizes its size and color format, and ensures every sign category is fairly represented.
+3. **AI Model Training:** Trains a Convolutional Neural Network (CNN) to recognize visual patterns—such as sign shapes (octagons, triangles, circles), borders, symbols, and colors—while practicing on realistic variations like slight tilts and lighting changes.
+4. **Trained Brain:** Saves the best-performing classifier so it can make fast, accurate predictions on standard hardware.
+5. **Evaluation & Live Detection:**
+   - **Quality Report:** Measures reliability on completely unseen road signs using accuracy scores, a confusion matrix, and sample prediction previews.
+   - **Live Camera Recognition:** Scans live webcam or video feeds in **full-screen mode**, finds traffic signs dynamically anywhere in the frame, and draws a live bounding box with the sign name and confidence score.
 
 ---
 
@@ -56,7 +52,7 @@ Built from `traffic road signs.v4i.yolov11` covering **13 road-sign classes**:
 ## 📈 Training & Evaluation Visualizations
 
 ### 1. Training & Validation Accuracy / Loss Curves
-Calibrating `BatchNormalization(momentum=0.80)` ensured smooth running-statistic convergence across small epoch step counts (`16` steps/epoch), driving validation accuracy to **99.16%**.
+Training and validation accuracy climb steadily together without overfitting, reaching **99.16%** validation accuracy.
 
 <p align="center">
   <img src="outputs/training_curves.png" alt="Training and Validation Accuracy and Loss Curves" width="90%"/>
@@ -122,6 +118,7 @@ Traffic_Sign_classification/
 │   ├── traffic_sign_cnn.keras          # Trained TensorFlow model (96.77% test accuracy)
 │   └── class_names.json                # Ordered 13-class label mapping
 ├── outputs/
+│   ├── system_architecture.png         # Monochrome end-to-end system architecture diagram
 │   ├── dataset_distribution.png        # Class distribution across train/val/test
 │   ├── training_curves.png             # Accuracy & loss curves
 │   ├── confusion_matrix.png            # Test set confusion matrix
